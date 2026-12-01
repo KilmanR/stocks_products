@@ -11,6 +11,9 @@ APP_PORT=8002
 SERVICE_NAME=stocks-deploy
 NGINX_CONF=/etc/nginx/sites-available/default
 NGINX_BACKUP=/etc/nginx/sites-available/default.bak
+ENV_FILE=${APP_DIR}/.env
+PUBLIC_HOST=151-248-122-107.cloudvps.regruhosting.ru
+ALLOWED_HOSTS=151.248.122.107,${PUBLIC_HOST},localhost,127.0.0.1
 
 if [ ! -f "${APP_DIR}/.env" ]; then
   echo "Missing ${APP_DIR}/.env" >&2
@@ -21,6 +24,14 @@ if [ ! -d "${APP_DIR}/staticfiles" ]; then
   echo "Missing ${APP_DIR}/staticfiles" >&2
   exit 1
 fi
+
+if grep -q '^DJANGO_ALLOWED_HOSTS=' "$ENV_FILE"; then
+  sed -i "s|^DJANGO_ALLOWED_HOSTS=.*|DJANGO_ALLOWED_HOSTS=${ALLOWED_HOSTS}|" "$ENV_FILE"
+else
+  echo "DJANGO_ALLOWED_HOSTS=${ALLOWED_HOSTS}" >> "$ENV_FILE"
+fi
+chown alexdev:alexdev "$ENV_FILE"
+chmod 600 "$ENV_FILE"
 
 if [ ! -f "$NGINX_BACKUP" ]; then
   cp "$NGINX_CONF" "$NGINX_BACKUP"
@@ -80,5 +91,6 @@ done
 
 curl -fsSI "http://127.0.0.1:${APP_PORT}/" >/dev/null
 curl -fsS http://127.0.0.1/ | grep -q "Склады и товары"
+curl -fsS "http://${PUBLIC_HOST}/" | grep -q "Склады и товары"
 
-echo "OK: http://127.0.0.1:${APP_PORT}/ and nginx"
+echo "OK: http://${PUBLIC_HOST}/"
