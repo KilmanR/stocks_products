@@ -17,7 +17,12 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import include, path
 
+from logistic import views
+
 urlpatterns = [
+    path("", views.home, name="home"),
+    path("products/", views.product_list, name="product_list"),
+    path("stocks/", views.stock_list, name="stock_list"),
     path("admin/", admin.site.urls),
     path("api/v1/", include("logistic.urls")),
 ]

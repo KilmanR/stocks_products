@@ -1,0 +1,102 @@
+[
+  {
+    "model": "logistic.product",
+    "pk": 1,
+    "fields": {
+      "title": "Кофе в зёрнах 1 кг",
+      "description": "Свежеобжаренный кофе, средняя обжарка, для滤网 и эспрессо."
+    }
+  },
+  {
+    "model": "logistic.product",
+    "pk": 2,
+    "fields": {
+      "title": "Чай зелёный 100 г",
+      "description": "Листовой зелёный чай с лёгкой терпкостью."
+    }
+  },
+  {
+    "model": "logistic.product",
+    "pk": 3,
+    "fields": {
+      "title": "Молоко 1 л",
+      "description": "Пастеризованное молоко 3,2%."
+    }
+  },
+  {
+    "model": "logistic.product",
+    "pk": 4,
+    "fields": {
+      "title": "Печенье овсяное 300 г",
+      "description": "Овсяное печенье с изюмом."
+    }
+  },
+  {
+    "model": "logistic.product",
+    "pk": 5,
+    "fields": {
+      "title": "Шоколад тёмный 90 г",
+      "description": "Тёмный шоколад 70% какао."
+    }
+  },
+  {
+    "model": "logistic.stock",
+    "pk": 1,
+    "fields": {"address": "Склад №1, ул. Ленина, 10"}
+  },
+  {
+    "model": "logistic.stock",
+    "pk": 2,
+    "fields": {"address": "Склад №2, ул. Мира, 25"}
+  },
+  {
+    "model": "logistic.stock",
+    "pk": 3,
+    "fields": {"address": "Склад №3, ул. Садовая, 7"}
+  },
+  {
+    "model": "logistic.stockproduct",
+    "pk": 1,
+    "fields": {"stock": 1, "product": 1, "quantity": 24, "price": "890.00"}
+  },
+  {
+    "model": "logistic.stockproduct",
+    "pk": 2,
+    "fields": {"stock": 1, "product": 2, "quantity": 40, "price": "320.00"}
+  },
+  {
+    "model": "logistic.stockproduct",
+    "pk": 3,
+    "fields": {"stock": 1, "product": 3, "quantity": 18, "price": "110.00"}
+  },
+  {
+    "model": "logistic.stockproduct",
+    "pk": 4,
+    "fields": {"stock": 2, "product": 3, "quantity": 30, "price": "105.00"}
+  },
+  {
+    "model": "logistic.stockproduct",
+    "pk": 5,
+    "fields": {"stock": 2, "product": 4, "quantity": 55, "price": "180.00"}
+  },
+  {
+    "model": "logistic.stockproduct",
+    "pk": 6,
+    "fields": {"stock": 2, "product": 5, "quantity": 21, "price": "260.00"}
+  },
+  {
+    "model": "logistic.stockproduct",
+    "pk": 7,
+    "fields": {"stock": 3, "product": 1, "quantity": 12, "price": "910.00"}
+  },
+  {
+    "model": "logistic.stockproduct",
+    "pk": 8,
+    "fields": {"stock": 3, "product": 4, "quantity": 33, "price": "175.00"}
+  },
+  {
+    "model": "logistic.stockproduct",
+    "pk": 9,
+    "fields": {"stock": 3, "product": 5, "quantity": 17, "price": "255.00"}
+  }
+]

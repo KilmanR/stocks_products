@@ -1,0 +1,18 @@
+{% extends "logistic/base.html" %}
+
+{% block title %}Товары{% endblock %}
+
+{% block content %}
+<h1>Товары</h1>
+<div class="card">
+  <p class="muted">Всего позиций: {{ products|length }}.</p>
+</div>
+<table>
+  <thead><tr><th>Название</th><th>Описание</th></tr></thead>
+  <tbody>
+    {% for product in products %}
+    <tr><td>{{ product.title }}</td><td>{{ product.description }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
