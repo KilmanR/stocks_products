@@ -72,7 +72,7 @@ systemctl restart "$SERVICE_NAME"
 systemctl reload nginx
 
 for _ in $(seq 1 10); do
-  if curl -fsSI "http://127.0.0.1:${APP_PORT}/" >/dev/null; then
+  if curl -fsSI "http://127.0.0.1:${APP_PORT}/" >/dev/null 2>&1; then
     break
   fi
   sleep 1
