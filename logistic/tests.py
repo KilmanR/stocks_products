@@ -29,3 +29,8 @@ class DemoPagesTest(TestCase):
         self.assertEqual(Product.objects.count(), 5)
         self.assertEqual(Stock.objects.count(), 3)
         self.assertEqual(StockProduct.objects.count(), 9)
+
+    def test_coffee_description_is_russian(self):
+        coffee = Product.objects.get(pk=1)
+        self.assertIn("фильтр-кофе", coffee.description)
+        self.assertNotIn("滤网", coffee.description)
